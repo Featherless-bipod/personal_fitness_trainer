@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Fitness Trainer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Personal Fitness Trainer</h1>
+            <p>AI-Powered Squat Analysis</p>
+        </header>
+
+        <main>
+            <div class="video-container">
+                <img src="{{ url_for('video_feed') }}" alt="Video Feed" class="video-feed">
+                <div class="overlay">
+                    <!-- Overlays are drawn on the video frame by OpenCV, 
+                         but we could add HTML overlays here if needed -->
+                </div>
+            </div>
+
+            <div class="controls">
+                <h2>Upload Video</h2>
+                <form action="/upload" method="post" enctype="multipart/form-data">
+                    <input type="file" name="file" accept="video/*">
+                    <button type="submit">Upload</button>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
